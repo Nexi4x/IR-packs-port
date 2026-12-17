@@ -1908,3 +1908,84 @@ html[data-theme="light"] .modal-content {background:#f2f8f7;color:#1b3036}
   *,*::before,*::after {scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .snow-layer {display:none}
 }
+
+/* =====================================================
+   PATCH 2 — CONSISTENT MOTION, TYPOGRAPHY AND MODEL DIALOG
+   ===================================================== */
+:root {
+  --ux-motion: cubic-bezier(.2,.75,.25,1);
+}
+
+/* Scroll reveals are progressive enhancement: content is never hidden by JS. */
+.section-reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity .72s var(--ux-motion), transform .72s var(--ux-motion);
+}
+.section-reveal.section-is-visible { opacity: 1; transform: none; }
+
+/* Give the catalogue its own entrance and responsive interaction states. */
+.train-card {
+  transform: translateY(0);
+  transition: transform .32s var(--ux-motion), border-color .32s ease,
+              box-shadow .32s ease, opacity .28s ease;
+  animation: cardEnter .55s var(--ux-motion) both;
+}
+.train-card[hidden] { display: none !important; }
+.train-card:hover { transform: translateY(-6px); }
+@keyframes cardEnter {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.filter-btn { position:relative; overflow:hidden; }
+.filter-btn::after {
+  content:""; position:absolute; inset:auto 14px 0; height:2px;
+  background:var(--ux-accent); transform:scaleX(0); transform-origin:center;
+  transition:transform .25s ease;
+}
+.filter-btn.active::after { transform:scaleX(1); }
+
+/* Correctly load the type families referenced by both original and updated CSS. */
+body, button, input, select, textarea { font-family:'Manrope','Montserrat',Arial,sans-serif; }
+.logo-text, .hero-title, .section-title, .heading-index, .stat-number {
+  font-family:'Unbounded','Orbitron',sans-serif;
+}
+.hero-eyebrow, .section-kicker, .strip-kicker, .hero-visual-status,
+.hero-visual-bottom, .info-modal-kicker, .info-modal-meta > span {
+  font-family:'Orbitron','Montserrat',sans-serif;
+}
+
+.info-modal-content { width:min(620px, calc(100vw - 32px)); padding:36px; }
+.info-modal-kicker { display:block; margin:0 0 15px; color:#8fc4ce; font-size:9px; letter-spacing:.16em; }
+.info-modal-author { color:#9fc4ca; font-size:12px; margin:10px 0 18px; }
+.info-modal-description { color:#b6c7cb; font-size:13px; line-height:1.85; }
+.info-modal-meta { margin:25px 0; padding-top:20px; border-top:1px solid var(--ux-border); }
+.info-modal-meta > span { display:block; color:#829da4; font-size:9px; letter-spacing:.13em; margin-bottom:13px; }
+.info-modal-versions { display:flex; flex-wrap:wrap; gap:7px; }
+.info-modal-download { display:inline-flex; align-items:center; gap:12px; min-height:44px; padding:0 18px; border:0; border-radius:10px; cursor:pointer; }
+.info-modal-download:hover { transform:translateY(-2px); filter:brightness(1.08); }
+
+.catalog-empty { grid-column:1/-1; padding:54px 20px; text-align:center; border:1px dashed var(--ux-border); border-radius:18px; background:rgba(255,255,255,.025); }
+.catalog-empty__icon { font-size:32px; margin-bottom:12px; }
+.catalog-empty h3 { color:var(--ux-text); font-size:18px; margin-bottom:8px; }
+.catalog-empty p { color:var(--ux-muted); font-size:12px; margin-bottom:18px; }
+.catalog-empty button { padding:10px 15px; border:1px solid var(--ux-border); border-radius:9px; color:var(--ux-text); background:rgba(255,255,255,.06); cursor:pointer; }
+.ux-icon-btn { transition:transform .2s ease, color .2s ease, background .2s ease; }
+.ux-icon-btn:hover { transform:translateY(-2px); }
+.ux-icon-btn.is-favorite { color:#ff9eae; }
+
+html[data-theme="light"] .info-modal-author { color:#52747b; }
+html[data-theme="light"] .info-modal-description { color:#405b62; }
+html[data-theme="light"] .info-modal-meta > span { color:#68858b; }
+html[data-theme="light"] .catalog-empty { background:rgba(255,255,255,.45); }
+html[data-theme="light"] .catalog-empty h3 { color:#20373d; }
+html[data-theme="light"] .catalog-empty p { color:#60787e; }
+
+@media (max-width: 600px) {
+  .info-modal-content { padding:28px 22px; }
+  .info-modal-download { width:100%; justify-content:center; }
+  .section-reveal { transform:translate3d(0,14px,0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-reveal, .train-card { opacity:1 !important; transform:none !important; animation:none !important; transition:none !important; }
+}
