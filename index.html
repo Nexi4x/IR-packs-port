@@ -12,8 +12,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/upgrade.css">
+  <link rel="preload" as="image" href="images/trains/2te25km.jpg" fetchpriority="high">
+  <script>document.documentElement.classList.add('site-loading');</script>
 </head>
 <body>
+  <div class="page-loader" id="pageLoader" role="status" aria-live="polite" aria-label="Загрузка IR Packs">
+    <div class="page-loader__inner">
+      <div class="page-loader__mark">IR<span>.</span></div>
+      <div class="page-loader__name">IR <b>PACKS</b></div>
+      <div class="page-loader__rail"><span id="loaderProgress"></span></div>
+      <p id="loaderStatus">Подготавливаем железнодорожную коллекцию</p>
+      <span class="page-loader__percent" id="loaderPercent">0%</span>
+    </div>
+    <div class="page-loader__grain" aria-hidden="true"></div>
+  </div>
   <div class="seasonal-scene" aria-hidden="true"><div class="seasonal-glow"></div><div class="snow-layer" id="snowLayer"></div></div><div class="liquid-orb" aria-hidden="true"></div>
   <header class="header">
     <nav class="nav" aria-label="Основная навигация">
@@ -53,7 +65,7 @@
             <div class="hero-feature"><span class="hero-feature-icon">⌁</span><div><strong>Версии Minecraft</strong><span>Выбор совместимой сборки</span></div></div>
           </div>
         </div>
-        <div class="hero-visual hero-photo" aria-label="Художественный рендер грузового тепловоза на зимней станции"><div class="hero-photo-frame"><img src="images/hero-winter-train.png" alt="Детализированный художественный рендер красно-серого грузового тепловоза на заснеженной станции"><div class="hero-photo-shade"></div><div class="hero-photo-caption"><span>WINTER FEATURE / IR COLLECTION</span><strong>Железная дорога зимой</strong><small>ЛОКОМОТИВЫ · СОСТАВЫ · АТМОСФЕРА</small></div><div class="hero-photo-stamp">IR<br>ARCHIVE</div><div class="hero-image-index">01 <i></i> 04</div></div></div>
+        <div class="hero-visual hero-photo" aria-label="Фотография тепловоза 2ТЭ25КМ"><div class="hero-photo-frame"><img src="images/trains/2te25km.jpg" alt="Тепловоз 2ТЭ25КМ на железнодорожном пути" fetchpriority="high" decoding="async"><div class="hero-photo-shade"></div><div class="hero-photo-caption"><span>ROLLING STOCK / IR COLLECTION</span><strong>Техника в деталях</strong><small>ЛОКОМОТИВЫ · СОСТАВЫ · МОДЕЛИ</small></div><div class="hero-photo-stamp">IR<br>ARCHIVE</div><div class="hero-image-index">01 <i></i> 04</div></div></div>
       </div>
       <a href="#trains" class="hero-scroll"><span></span><span>Исследовать коллекцию</span></a>
     </section>
@@ -107,5 +119,5 @@
   <div class="modal" id="versionModal" aria-hidden="true"><div class="modal-backdrop"></div><div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="versionModalTitle"><button type="button" class="modal-close" aria-label="Закрыть окно">&times;</button><h3 class="modal-title" id="versionModalTitle">Выбор версии</h3><p class="modal-subtitle" id="modalTrainName"></p><div class="versions-list" id="versionsList"></div></div></div>
 
   <footer id="contacts" class="footer page-section"><div class="container"><div class="footer-content"><div class="footer-brand"><a class="logo" href="#home"><span class="logo-icon" aria-hidden="true">IR</span><span class="logo-text">IR <b>PACKS</b></span></a><p>Архив железнодорожных моделей для Immersive Railroading.</p></div><div class="footer-section"><h4>Связь и обновления</h4><a href="https://youtube.com/@nexi4x_official" target="_blank" rel="noopener noreferrer" class="footer-link">YouTube ↗</a><a href="https://t.me/Nexi4x" target="_blank" rel="noopener noreferrer" class="footer-link">Telegram ↗</a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=Misacebykin72%40Gmail.com" target="_blank" rel="noopener noreferrer" class="footer-link">Email ↗</a></div><div class="footer-section"><h4>Разделы</h4><a href="#trains" class="footer-link">Каталог</a><a href="#guide" class="footer-link">Инструкция</a><a href="#about" class="footer-link">О проекте</a><a href="donate.html" class="footer-link">Поддержать проект</a></div></div><div class="footer-bottom"><p>© <span id="currentYear"></span> Nexi4x · IR Packs. Материалы принадлежат их авторам.</p><span>BUILT FOR THE RAILWAY COMMUNITY</span></div></div></footer>
-  <script src="./js/main.js"></script><script src="./js/upgrade.js"></script>
+  <script src="./js/main.js"></script><script src="./js/upgrade.js"></script><script src="./js/preloader.js"></script>
 </body></html>
