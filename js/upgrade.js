@@ -500,7 +500,11 @@
         const savedTheme = localStorage.getItem('ir-packs-theme') || 'dark';
         document.documentElement.dataset.theme = savedTheme;
         const themeButton = document.getElementById('themeToggle');
-        if (themeButton) themeButton.textContent = savedTheme === 'light' ? '☾' : '☼';
+        if (themeButton) {
+            themeButton.textContent = savedTheme === 'light' ? '☾' : '◐';
+            themeButton.setAttribute('aria-label', savedTheme === 'light' ? 'Включить ночную тему' : 'Включить светлую тему');
+            themeButton.title = savedTheme === 'light' ? 'Ночная тема' : 'Светлая тема';
+        }
         const seasonButton = document.getElementById('seasonToggle');
         const snowLayer = document.getElementById('snowLayer');
         const snowEnabled = localStorage.getItem('ir-packs-snow') !== 'off';
@@ -540,8 +544,9 @@
             const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
             document.documentElement.dataset.theme = next;
             localStorage.setItem('ir-packs-theme', next);
-            themeButton.textContent = next === 'light' ? '☾' : '☼';
-            themeButton.setAttribute('aria-label', next === 'light' ? 'Включить тёмную тему' : 'Включить светлую тему');
+            themeButton.textContent = next === 'light' ? '☾' : '◐';
+            themeButton.setAttribute('aria-label', next === 'light' ? 'Включить ночную тему' : 'Включить светлую тему');
+            themeButton.title = next === 'light' ? 'Ночная тема' : 'Светлая тема';
         });
 
         const navLinks = [...document.querySelectorAll('.nav-link')];
