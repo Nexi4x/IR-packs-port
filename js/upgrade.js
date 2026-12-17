@@ -497,8 +497,11 @@
 
 
     function initSiteExperience() {
-        const savedTheme = localStorage.getItem('ir-packs-theme') || 'dark';
+        const storedTheme = localStorage.getItem('ir-packs-theme');
+        const savedTheme = storedTheme === 'light' ? 'light' : 'dark';
         document.documentElement.dataset.theme = savedTheme;
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) themeMeta.setAttribute('content', savedTheme === 'light' ? '#f2f5f8' : '#091317');
         const themeButton = document.getElementById('themeToggle');
         if (themeButton) {
             themeButton.textContent = savedTheme === 'light' ? '☾' : '◐';
@@ -544,6 +547,7 @@
             const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
             document.documentElement.dataset.theme = next;
             localStorage.setItem('ir-packs-theme', next);
+            if (themeMeta) themeMeta.setAttribute('content', next === 'light' ? '#f2f5f8' : '#091317');
             themeButton.textContent = next === 'light' ? '☾' : '◐';
             themeButton.setAttribute('aria-label', next === 'light' ? 'Включить ночную тему' : 'Включить светлую тему');
             themeButton.title = next === 'light' ? 'Ночная тема' : 'Светлая тема';
