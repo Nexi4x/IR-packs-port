@@ -322,7 +322,7 @@
 
         sorted.forEach(card => grid.appendChild(card));
 
-        if (!emptyMessage) {
+        if (!emptyMessage || !grid.contains(emptyMessage)) {
             emptyMessage = document.createElement('div');
             emptyMessage.className = 'catalog-empty';
             emptyMessage.innerHTML = `
@@ -500,6 +500,7 @@
         const savedTheme = localStorage.getItem('ir-packs-theme') || 'dark';
         document.documentElement.dataset.theme = savedTheme;
         const themeButton = document.getElementById('themeToggle');
+        if (themeButton) themeButton.textContent = savedTheme === 'light' ? '☾' : '☼';
         const seasonButton = document.getElementById('seasonToggle');
         const snowLayer = document.getElementById('snowLayer');
         const snowEnabled = localStorage.getItem('ir-packs-snow') !== 'off';
@@ -539,6 +540,7 @@
             const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
             document.documentElement.dataset.theme = next;
             localStorage.setItem('ir-packs-theme', next);
+            themeButton.textContent = next === 'light' ? '☾' : '☼';
             themeButton.setAttribute('aria-label', next === 'light' ? 'Включить тёмную тему' : 'Включить светлую тему');
         });
 
@@ -598,6 +600,9 @@
         // Обрабатываем обновлённый каталог после штатного обработчика.
         document.querySelectorAll('.filter-btn').forEach(button => {
             button.addEventListener('click', () => {
+                state.favoritesOnly = false;
+                favoritesButton.classList.remove('active');
+                document.getElementById('catalogAll')?.classList.add('active');
                 window.setTimeout(() => {
                     updateVersionOptions();
                     applyFilters();

@@ -691,7 +691,7 @@ function initModal() {
     backdrop.addEventListener('click', closeVersionModal);
 
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeVersionModal();
+        if (e.key === 'Escape') { closeVersionModal(); closeInfoModal(); }
     });
 }
 
@@ -721,12 +721,15 @@ function openVersionModal(trainId) {
     `).join('');
 
     modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    modal.querySelector('.modal-close').focus();
 }
 
 function closeVersionModal() {
     const modal = document.getElementById('versionModal');
     modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
 }
 
@@ -738,7 +741,54 @@ function showInfo(trainId) {
     const train = trainsData.find(t => t.id === trainId);
     if (!train) return;
 
-    alert(`${train.name}${train.author ? `\nАвтор: ${train.author}` : ''}\n\n${train.description}\n\nДоступные версии: ${train.versions.map(v => v.mcVersion).join(', ')}`);
+    let modal = document.getElementById('infoModal');
+    if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'infoModal';
+        modal.className = 'modal info-modal';
+        modal.setAttribute('aria-hidden', 'true');
+        modal.innerHTML = `
+            <div class="modal-backdrop" data-info-close></div>
+            <div class="modal-content info-modal-content" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+                <button type="button" class="modal-close" aria-label="Закрыть окно" data-info-close>&times;</button>
+                <span class="info-modal-kicker">IR PACKS / MODEL PROFILE</span>
+                <h3 class="modal-title" id="infoModalTitle"></h3>
+                <p class="info-modal-author"></p>
+                <p class="info-modal-description"></p>
+                <div class="info-modal-meta"><span>ПОДДЕРЖИВАЕМЫЕ ВЕРСИИ</span><div class="info-modal-versions"></div></div>
+                <button type="button" class="btn btn-primary info-modal-download">Выбрать версию и скачать <span>↗</span></button>
+            </div>`;
+        document.body.appendChild(modal);
+        modal.addEventListener('click', (event) => {
+            if (event.target.closest('[data-info-close]')) closeInfoModal();
+        });
+    }
+
+    modal.querySelector('#infoModalTitle').textContent = train.name;
+    modal.querySelector('.info-modal-author').textContent = train.author ? `Автор модели: ${train.author}` : 'Автор не указан';
+    modal.querySelector('.info-modal-description').textContent = train.description;
+    modal.querySelector('.info-modal-versions').replaceChildren(...train.versions.map((version) => {
+        const tag = document.createElement('span');
+        tag.className = 'version-tag';
+        tag.textContent = `MC ${version.mcVersion}`;
+        return tag;
+    }));
+    modal.querySelector('.info-modal-download').onclick = () => {
+        closeInfoModal();
+        openVersionModal(train.id);
+    };
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    modal.querySelector('.modal-close').focus();
+}
+
+function closeInfoModal() {
+    const modal = document.getElementById('infoModal');
+    if (!modal) return;
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
 }
 
 // ============================================
@@ -746,25 +796,23 @@ function showInfo(trainId) {
 // ============================================
 
 function initScrollAnimations() {
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const targets = document.querySelectorAll('main > section:not(.hero)');
+
+    // Never hide page content while waiting for an observer. If motion is reduced
+    // or IntersectionObserver is unavailable, the page remains fully visible.
+    if (reducedMotion || !('IntersectionObserver' in window)) return;
 
     const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-                observer.unobserve(entry.target); // ИЗМЕНЕНО: отписываемся после показа
-            }
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('section-is-visible');
+            observer.unobserve(entry.target);
         });
-    }, observerOptions);
+    }, { threshold: 0.06, rootMargin: '0px 0px -35px 0px' });
 
-    document.querySelectorAll('section').forEach(section => {
-        section.style.opacity = '0';
-        section.style.transform = 'translateY(40px)';
-        section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    targets.forEach((section) => {
+        section.classList.add('section-reveal');
         observer.observe(section);
     });
 }
