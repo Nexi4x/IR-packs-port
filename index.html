@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101923">
-  <meta name="color-scheme" content="dark light">
+  <meta name="color-scheme" content="dark">
   <meta name="description" content="IR Packs — каталог моделей поездов и вагонов для Immersive Railroading.">
   <title>IR Packs — Railway Collection</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,16 +14,17 @@
   <link rel="stylesheet" href="css/upgrade.css">
 </head>
 <body>
-  <div class="seasonal-scene" aria-hidden="true"><div class="seasonal-glow"></div><div class="snow-layer" id="snowLayer"></div></div>
+  <div class="seasonal-scene" aria-hidden="true"><div class="seasonal-glow"></div><div class="snow-layer" id="snowLayer"></div></div><div class="liquid-orb" aria-hidden="true"></div>
   <header class="header">
     <nav class="nav" aria-label="Основная навигация">
-      <a class="logo" href="#home"><span class="logo-icon">🚆</span><span class="logo-text">IR <b>PACKS</b></span></a>
+      <a class="logo" href="#home"><span class="logo-icon" aria-hidden="true">IR</span><span class="logo-text">IR <b>PACKS</b></span></a>
       <ul class="nav-links">
         <li><a class="nav-link active" href="#home">Главная</a></li>
         <li><a class="nav-link" href="#trains">Каталог</a></li>
         <li><a class="nav-link" href="#guide">Гайд</a></li>
         <li><a class="nav-link" href="#about">О проекте</a></li>
         <li><a class="nav-link" href="#contacts">Контакты</a></li>
+        <li><a class="nav-link nav-donate" href="donate.html">Поддержать</a></li>
       </ul>
       <div class="header-actions">
         <button class="season-toggle" id="seasonToggle" type="button" aria-pressed="true" title="Переключить снег">❄ <span>Зима</span></button>
@@ -43,6 +44,7 @@
           <div class="hero-buttons">
             <a href="#trains" class="btn btn-primary hero-main-btn">Открыть каталог <span>↗</span></a>
             <a href="#guide" class="btn btn-secondary">Как установить</a>
+            <a href="donate.html" class="btn btn-quiet">Поддержать проект ↗</a>
           </div>
           <div class="hero-features">
             <div class="hero-feature"><span class="hero-feature-icon">▤</span><div><strong>Единый каталог</strong><span>Модели в одном месте</span></div></div>
@@ -50,7 +52,7 @@
             <div class="hero-feature"><span class="hero-feature-icon">⌁</span><div><strong>Версии Minecraft</strong><span>Выбор совместимой сборки</span></div></div>
           </div>
         </div>
-        <div class="hero-visual" aria-hidden="true"><div class="hero-visual-glow"></div><div class="hero-visual-card"><div class="hero-visual-top"><div class="hero-visual-brand"><span class="hero-visual-icon">🚆</span><div><strong>RAILWAY ARCHIVE</strong><span>IMMERSIVE RAILROADING</span></div></div><div class="hero-visual-status"><span></span> COLLECTION</div></div><div class="hero-blueprint"><span class="hero-blueprint-label">IR / ARCHIVE 001</span><div class="train-art"><div class="train-art-body"><div class="train-art-roof"></div><div class="train-art-windows"><i></i><i></i><i></i><i></i></div><div class="train-art-stripe"></div><div class="train-art-wheels"><i></i><i></i><i></i><i></i></div></div><div class="train-art-rails"></div></div><div class="hero-visual-bottom"><span>BUILT FOR IMMERSIVE RAILROADING</span><span>№ 001</span></div></div></div></div>
+        <div class="hero-visual hero-photo" aria-label="Фотография железнодорожной модели"><div class="hero-photo-frame"><img src="images/trains/2te25km.jpg" alt="Модель тепловоза 2ТЭ25КМ из каталога"><div class="hero-photo-shade"></div><div class="hero-photo-caption"><span>FEATURED MODEL / 015</span><strong>2ТЭ25КМ</strong><small>ГРУЗОВОЙ ТЕПЛОВОЗ · IR COLLECTION</small></div><div class="hero-photo-stamp">IR<br>ARCHIVE</div></div></div>
       </div>
       <a href="#trains" class="hero-scroll"><span></span><span>Исследовать коллекцию</span></a>
     </section>
@@ -103,6 +105,6 @@
 
   <div class="modal" id="versionModal" aria-hidden="true"><div class="modal-backdrop"></div><div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="versionModalTitle"><button type="button" class="modal-close" aria-label="Закрыть окно">&times;</button><h3 class="modal-title" id="versionModalTitle">Выбор версии</h3><p class="modal-subtitle" id="modalTrainName"></p><div class="versions-list" id="versionsList"></div></div></div>
 
-  <footer id="contacts" class="footer page-section"><div class="container"><div class="footer-content"><div class="footer-brand"><a class="logo" href="#home"><span class="logo-icon">🚆</span><span class="logo-text">IR <b>PACKS</b></span></a><p>Архив железнодорожных моделей для Immersive Railroading.</p></div><div class="footer-section"><h4>Связь и обновления</h4><a href="https://youtube.com/@nexi4x_official" target="_blank" rel="noopener noreferrer" class="footer-link">YouTube ↗</a><a href="https://t.me/Nexi4x" target="_blank" rel="noopener noreferrer" class="footer-link">Telegram ↗</a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=Misacebykin72%40Gmail.com" target="_blank" rel="noopener noreferrer" class="footer-link">Email ↗</a></div><div class="footer-section"><h4>Разделы</h4><a href="#trains" class="footer-link">Каталог</a><a href="#guide" class="footer-link">Инструкция</a><a href="#about" class="footer-link">О проекте</a></div></div><div class="footer-bottom"><p>© <span id="currentYear"></span> Nexi4x · IR Packs. Материалы принадлежат их авторам.</p><span>BUILT FOR THE RAILWAY COMMUNITY</span></div></div></footer>
+  <footer id="contacts" class="footer page-section"><div class="container"><div class="footer-content"><div class="footer-brand"><a class="logo" href="#home"><span class="logo-icon" aria-hidden="true">IR</span><span class="logo-text">IR <b>PACKS</b></span></a><p>Архив железнодорожных моделей для Immersive Railroading.</p></div><div class="footer-section"><h4>Связь и обновления</h4><a href="https://youtube.com/@nexi4x_official" target="_blank" rel="noopener noreferrer" class="footer-link">YouTube ↗</a><a href="https://t.me/Nexi4x" target="_blank" rel="noopener noreferrer" class="footer-link">Telegram ↗</a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=Misacebykin72%40Gmail.com" target="_blank" rel="noopener noreferrer" class="footer-link">Email ↗</a></div><div class="footer-section"><h4>Разделы</h4><a href="#trains" class="footer-link">Каталог</a><a href="#guide" class="footer-link">Инструкция</a><a href="#about" class="footer-link">О проекте</a><a href="donate.html" class="footer-link">Поддержать проект</a></div></div><div class="footer-bottom"><p>© <span id="currentYear"></span> Nexi4x · IR Packs. Материалы принадлежат их авторам.</p><span>BUILT FOR THE RAILWAY COMMUNITY</span></div></div></footer>
   <script src="./js/main.js"></script><script src="./js/upgrade.js"></script>
 </body></html>
