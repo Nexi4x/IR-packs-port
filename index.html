@@ -1,304 +1,107 @@
-```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>IR Packs — модели поездов для Immersive Railroading</title>
-    <meta name="description" content="Каталог моделей поездов для Minecraft и Immersive Railroading. Локомотивы, электропоезда и составы для разных версий игры.">
-    <meta name="theme-color" content="#0b0d12">
-
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/upgrade.css">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101923">
+  <meta name="description" content="IR Packs — каталог моделей поездов и вагонов для Immersive Railroading.">
+  <title>IR Packs — Railway Collection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/upgrade.css">
 </head>
-
 <body>
-    <!-- Фоновое оформление -->
-    <div class="bg-animation" aria-hidden="true">
-        <div class="gradient-sphere sphere-1"></div>
-        <div class="gradient-sphere sphere-2"></div>
-        <div class="gradient-sphere sphere-3"></div>
-        <div class="noise-overlay"></div>
-    </div>
+  <div class="seasonal-scene" aria-hidden="true"><div class="seasonal-glow"></div><div class="snow-layer" id="snowLayer"></div></div>
+  <header class="header">
+    <nav class="nav" aria-label="Основная навигация">
+      <a class="logo" href="#home"><span class="logo-icon">🚆</span><span class="logo-text">IR <b>PACKS</b></span></a>
+      <ul class="nav-links">
+        <li><a class="nav-link active" href="#home">Главная</a></li>
+        <li><a class="nav-link" href="#trains">Каталог</a></li>
+        <li><a class="nav-link" href="#guide">Гайд</a></li>
+        <li><a class="nav-link" href="#about">О проекте</a></li>
+        <li><a class="nav-link" href="#contacts">Контакты</a></li>
+      </ul>
+      <div class="header-actions">
+        <button class="season-toggle" id="seasonToggle" type="button" aria-pressed="true" title="Переключить снег">❄ <span>Зима</span></button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">◐</button>
+      </div>
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+  </header>
 
-    <!-- Шапка сайта -->
-    <header class="header">
-        <nav class="nav" aria-label="Главная навигация">
-            <a href="#home" class="logo" aria-label="Nexi4x — главная">
-                <span class="logo-icon">🚂</span>
-                <span class="logo-text">Nexi4x</span>
-            </a>
-
-            <ul class="nav-links">
-                <li><a href="#home" class="nav-link active">Главная</a></li>
-                <li><a href="#trains" class="nav-link">Поезда</a></li>
-                <li><a href="#about" class="nav-link">О проекте</a></li>
-                <li><a href="#contacts" class="nav-link">Контакты</a></li>
-            </ul>
-
-            <button class="burger" type="button"
-                    aria-label="Открыть меню"
-                    aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </nav>
-    </header>
-
-    <main>
-        <!-- Главный экран -->
-        <section id="home" class="hero hero-v3">
-            <div class="hero-layout">
-                <div class="hero-copy">
-                    <div class="hero-eyebrow">
-                        <span class="hero-status-dot"></span>
-                        <span>NEXI4X</span>
-                        <span class="hero-eyebrow-divider">/</span>
-                        <span>RAILWAY PROJECT</span>
-                    </div>
-
-                    <h1 class="hero-title">
-                        Твоя железная
-                        <span class="hero-title-accent">дорога.</span>
-                        <span class="hero-title-outline">Твои правила.</span>
-                    </h1>
-
-                    <p class="hero-subtitle">
-                        Модели поездов для
-                        <strong>Immersive Railroading.</strong>
-                        Выбирай составы, подбирай версии и создавай
-                        собственную железную дорогу в Minecraft.
-                    </p>
-
-                    <div class="hero-buttons">
-                        <a href="#trains" class="btn btn-primary hero-main-btn">
-                            Открыть каталог <span aria-hidden="true">↗</span>
-                        </a>
-
-                        <a href="https://youtube.com/@nexi4x_official"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="btn btn-secondary hero-secondary-btn">
-                            <span aria-hidden="true">▶</span> YouTube
-                        </a>
-                    </div>
-
-                    <div class="hero-features">
-                        <div class="hero-feature">
-                            <span class="hero-feature-icon" aria-hidden="true">▦</span>
-                            <div>
-                                <strong>Каталог моделей</strong>
-                                <span>Локомотивы и составы</span>
-                            </div>
-                        </div>
-
-                        <div class="hero-feature-separator"></div>
-
-                        <div class="hero-feature">
-                            <span class="hero-feature-icon" aria-hidden="true">↗</span>
-                            <div>
-                                <strong>Разные версии</strong>
-                                <span>Подбор сборки Minecraft</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Компактная иллюстрация без огромной картинки -->
-                <div class="hero-visual" aria-hidden="true">
-                    <div class="hero-visual-glow"></div>
-
-                    <div class="hero-visual-card">
-                        <div class="hero-visual-top">
-                            <div class="hero-visual-brand">
-                                <span class="hero-visual-icon">🚂</span>
-                                <div>
-                                    <strong>RAILWAY SYSTEM</strong>
-                                    <span>IMMERSIVE RAILROADING</span>
-                                </div>
-                            </div>
-
-                            <div class="hero-visual-status">
-                                <span></span> ONLINE
-                            </div>
-                        </div>
-
-                        <div class="hero-blueprint">
-                            <span class="hero-blueprint-label">RAILWAY / 001</span>
-
-                            <div class="hero-train-art">
-                                <div class="train-signal"></div>
-
-                                <div class="train-art-body">
-                                    <div class="train-art-roof"></div>
-                                    <div class="train-art-windows">
-                                        <span></span>
-                                        <span></span>
-                                        <span></span>
-                                        <span></span>
-                                    </div>
-                                    <div class="train-art-stripe"></div>
-                                    <div class="train-art-front">
-                                        <div class="train-art-windshield"></div>
-                                        <div class="train-art-lights">
-                                            <span></span>
-                                            <span></span>
-                                        </div>
-                                    </div>
-                                    <div class="train-art-wheels">
-                                        <span></span>
-                                        <span></span>
-                                        <span></span>
-                                        <span></span>
-                                    </div>
-                                </div>
-
-                                <div class="train-art-rails"></div>
-                            </div>
-
-                            <div class="hero-visual-bottom">
-                                <span>BUILT FOR MINECRAFT</span>
-                                <span>№ 001</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <a href="#trains" class="hero-scroll" aria-label="Перейти к каталогу">
-                <span></span>
-                <span>Листай вниз</span>
-            </a>
-        </section>
-
-        <!-- Каталог поездов -->
-        <section id="trains" class="trains-section">
-            <div class="container">
-                <h2 class="section-title">
-                    <span class="title-bg">Коллекция</span>
-                    Доступные модели
-                </h2>
-
-                <div class="filters" aria-label="Фильтр моделей">
-                    <button type="button" class="filter-btn active" data-filter="all">Все</button>
-                    <button type="button" class="filter-btn" data-filter="steam">Паровозы</button>
-                    <button type="button" class="filter-btn" data-filter="diesel">Тепловозы</button>
-                    <button type="button" class="filter-btn" data-filter="electric">Электровозы</button>
-                    <button type="button" class="filter-btn" data-filter="passenger">Пассажирские</button>
-                    <button type="button" class="filter-btn" data-filter="freight">Грузовые</button>
-                </div>
-
-                <div class="trains-grid" id="trainsGrid">
-                    <!-- Карточки моделей загружаются через js/main.js -->
-                </div>
-            </div>
-        </section>
-
-        <!-- Выбор версии -->
-        <div class="modal" id="versionModal" aria-hidden="true">
-            <div class="modal-backdrop"></div>
-
-            <div class="modal-content"
-                 role="dialog"
-                 aria-modal="true"
-                 aria-labelledby="versionModalTitle">
-                <button type="button" class="modal-close" aria-label="Закрыть окно">
-                    &times;
-                </button>
-
-                <h3 class="modal-title" id="versionModalTitle">Выбор версии</h3>
-                <p class="modal-subtitle" id="modalTrainName"></p>
-
-                <div class="versions-list" id="versionsList">
-                    <!-- Список версий загружается через JS -->
-                </div>
-            </div>
+  <main>
+    <section id="home" class="hero hero-v3 page-section">
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <div class="hero-eyebrow"><span class="hero-status-dot"></span><span>INDEPENDENT RAILWAY COLLECTION</span><span class="hero-eyebrow-divider">/</span><span>EST. NEXI4X</span></div>
+          <h1 class="hero-title">Железная дорога<br><span class="hero-title-accent">начинается здесь.</span></h1>
+          <p class="hero-subtitle">Подборка локомотивов, электропоездов и вагонов для <strong>Immersive Railroading</strong>. Находи нужную модель, проверяй совместимость и переходи к загрузке.</p>
+          <div class="hero-buttons">
+            <a href="#trains" class="btn btn-primary hero-main-btn">Открыть каталог <span>↗</span></a>
+            <a href="#guide" class="btn btn-secondary">Как установить</a>
+          </div>
+          <div class="hero-features">
+            <div class="hero-feature"><span class="hero-feature-icon">▤</span><div><strong>Единый каталог</strong><span>Модели в одном месте</span></div></div>
+            <div class="hero-feature-separator"></div>
+            <div class="hero-feature"><span class="hero-feature-icon">⌁</span><div><strong>Версии Minecraft</strong><span>Выбор совместимой сборки</span></div></div>
+          </div>
         </div>
+        <div class="hero-visual" aria-hidden="true"><div class="hero-visual-glow"></div><div class="hero-visual-card"><div class="hero-visual-top"><div class="hero-visual-brand"><span class="hero-visual-icon">🚆</span><div><strong>RAILWAY ARCHIVE</strong><span>IMMERSIVE RAILROADING</span></div></div><div class="hero-visual-status"><span></span> COLLECTION</div></div><div class="hero-blueprint"><span class="hero-blueprint-label">IR / ARCHIVE 001</span><div class="train-art"><div class="train-art-body"><div class="train-art-roof"></div><div class="train-art-windows"><i></i><i></i><i></i><i></i></div><div class="train-art-stripe"></div><div class="train-art-wheels"><i></i><i></i><i></i><i></i></div></div><div class="train-art-rails"></div></div><div class="hero-visual-bottom"><span>BUILT FOR IMMERSIVE RAILROADING</span><span>№ 001</span></div></div></div></div>
+      </div>
+      <a href="#trains" class="hero-scroll"><span></span><span>Исследовать коллекцию</span></a>
+    </section>
 
-        <!-- О проекте -->
-        <section id="about" class="about-section">
-            <div class="container">
-                <div class="about-content glass-card">
-                    <h2 class="section-title">О проекте</h2>
+    <section class="intro-strip" aria-label="О каталоге"><div><span class="strip-kicker">01 / DISCOVER</span><strong>Модели для твоей железной дороги</strong><p>Используй поиск и фильтры, чтобы быстро найти нужный состав.</p></div><div class="strip-mark">IR<span>—</span>PACKS</div></section>
 
-                    <div class="about-text">
-                        <p>
-                            Я занимаюсь портированием моделей поездов
-                            для разных версий Minecraft с модом
-                            Immersive Railroading.
-                        </p>
-
-                        <p>
-                            Здесь собраны модели, которые можно выбрать
-                            для своей сборки и использовать в игровом мире.
-                        </p>
-
-                        <div class="stats">
-                            <div class="stat-item">
-                                <span class="stat-number" data-count="25">0</span>
-                                <span class="stat-label">Моделей</span>
-                            </div>
-
-                            <div class="stat-item">
-                                <span class="stat-number" data-count="8">0</span>
-                                <span class="stat-label">Версий MC</span>
-                            </div>
-
-                            <div class="stat-item">
-                                <span class="stat-number" data-count="1">0</span>
-                                <span class="stat-label">Проект</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Подвал -->
-    <footer id="contacts" class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h4>Контакты</h4>
-
-                    <a href="https://youtube.com/@nexi4x_official"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="footer-link">YouTube</a>
-
-                    <a href="https://t.me/Nexi4x"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="footer-link">Telegram</a>
-
-                    <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=Misacebykin72%40Gmail.com"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="footer-link">Email</a>
-                </div>
-
-                <div class="footer-section">
-                    <h4>Полезное</h4>
-                    <a href="#about" class="footer-link">О проекте</a>
-                    <a href="#trains" class="footer-link">Каталог моделей</a>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; Nexi4x. Все права защищены.</p>
-            </div>
+    <section id="trains" class="trains-section page-section">
+      <div class="container">
+        <div class="section-heading"><div><span class="section-kicker">02 / THE LIBRARY</span><h2 class="section-title"><span class="title-bg">Коллекция</span>Каталог моделей</h2><p class="section-lead">Локомотивы, пассажирский и грузовой подвижной состав.</p></div><span class="heading-index">01—∞</span></div>
+        <div class="filters" aria-label="Фильтр моделей">
+          <button type="button" class="filter-btn active" data-filter="all">Все модели</button>
+          <button type="button" class="filter-btn" data-filter="steam">Паровозы</button>
+          <button type="button" class="filter-btn" data-filter="diesel">Тепловозы</button>
+          <button type="button" class="filter-btn" data-filter="electric">Электровозы</button>
+          <button type="button" class="filter-btn" data-filter="passenger">Пассажирские</button>
+          <button type="button" class="filter-btn" data-filter="freight">Грузовые</button>
         </div>
-    </footer>
+        <div class="trains-grid" id="trainsGrid"></div>
+        <p class="catalog-footnote">Ссылки на загрузку ведут на внешние файлообменники. Перед установкой проверь версию Minecraft и требования используемой сборки.</p>
+      </div>
+    </section>
 
-    <script src="./js/main.js"></script>
-    <script src="./js/upgrade.js"></script>
-</body>
-</html>
-```
+    <section id="guide" class="info-section page-section">
+      <div class="container">
+        <div class="section-heading"><div><span class="section-kicker">03 / QUICK START</span><h2 class="section-title">Как установить модели</h2><p class="section-lead">Короткая инструкция для тех, кто впервые использует каталог.</p></div><span class="heading-index">GUIDE</span></div>
+        <div class="guide-grid">
+          <article class="guide-card"><span class="guide-number">01</span><div class="guide-icon">⬇</div><h3>Выбери модель</h3><p>Найди нужный локомотив или вагон через поиск, категории и фильтр версии Minecraft.</p></article>
+          <article class="guide-card"><span class="guide-number">02</span><div class="guide-icon">▣</div><h3>Проверь версию</h3><p>Нажми «Скачать» и выбери файл, соответствующий версии твоей сборки.</p></article>
+          <article class="guide-card"><span class="guide-number">03</span><div class="guide-icon">⚙</div><h3>Установи в игру</h3><p>Следуй инструкции автора модели и требованиям Immersive Railroading. Сделай резервную копию сборки.</p></article>
+        </div>
+        <div class="notice-panel"><span class="notice-icon">i</span><p><strong>Важно:</strong> каталог не устанавливает файлы автоматически и не проверяет их содержимое. Загружай архивы только из источников, которым доверяешь.</p></div>
+      </div>
+    </section>
+
+    <section id="about" class="about-section page-section">
+      <div class="container"><div class="about-content glass-card">
+        <div><span class="section-kicker">04 / ABOUT THE PROJECT</span><h2 class="section-title">О проекте</h2><div class="about-text"><p><strong>IR Packs</strong> — каталог моделей железнодорожной техники для Minecraft с модификацией Immersive Railroading.</p><p>Задача проекта — собрать ссылки на модели, авторов и доступные версии в удобном интерфейсе. Материалы принадлежат их авторам.</p></div></div>
+        <div class="stats"><div class="stat-item"><span class="stat-number" data-count="26">0</span><span class="stat-label">Моделей в каталоге</span></div><div class="stat-item"><span class="stat-number" data-count="10">0</span><span class="stat-label">Версий Minecraft</span></div><div class="stat-item"><span class="stat-number">100%</span><span class="stat-label">Работа в браузере</span></div></div>
+      </div></div>
+    </section>
+
+    <section class="faq-section page-section"><div class="container"><div class="section-heading"><div><span class="section-kicker">05 / FAQ</span><h2 class="section-title">Частые вопросы</h2></div><span class="heading-index">HELP</span></div>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Нужен ли аккаунт для скачивания?</summary><p>Нет. Сайт не использует регистрацию или серверную часть. Доступность файлов зависит от внешнего файлообменника.</p></details>
+        <details class="faq-item"><summary>Почему модель не отображается в игре?</summary><p>Проверь совместимость версии Minecraft, установленный Immersive Railroading и инструкцию автора модели.</p></details>
+        <details class="faq-item"><summary>Где сохраняется избранное?</summary><p>Избранные модели и настройки интерфейса сохраняются локально в браузере на этом устройстве.</p></details>
+      </div>
+    </div></section>
+  </main>
+
+  <div class="modal" id="versionModal" aria-hidden="true"><div class="modal-backdrop"></div><div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="versionModalTitle"><button type="button" class="modal-close" aria-label="Закрыть окно">&times;</button><h3 class="modal-title" id="versionModalTitle">Выбор версии</h3><p class="modal-subtitle" id="modalTrainName"></p><div class="versions-list" id="versionsList"></div></div></div>
+
+  <footer id="contacts" class="footer page-section"><div class="container"><div class="footer-content"><div class="footer-brand"><a class="logo" href="#home"><span class="logo-icon">🚆</span><span class="logo-text">IR <b>PACKS</b></span></a><p>Архив железнодорожных моделей для Immersive Railroading.</p></div><div class="footer-section"><h4>Связь и обновления</h4><a href="https://youtube.com/@nexi4x_official" target="_blank" rel="noopener noreferrer" class="footer-link">YouTube ↗</a><a href="https://t.me/Nexi4x" target="_blank" rel="noopener noreferrer" class="footer-link">Telegram ↗</a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=Misacebykin72%40Gmail.com" target="_blank" rel="noopener noreferrer" class="footer-link">Email ↗</a></div><div class="footer-section"><h4>Разделы</h4><a href="#trains" class="footer-link">Каталог</a><a href="#guide" class="footer-link">Инструкция</a><a href="#about" class="footer-link">О проекте</a></div></div><div class="footer-bottom"><p>© <span id="currentYear"></span> Nexi4x · IR Packs. Материалы принадлежат их авторам.</p><span>BUILT FOR THE RAILWAY COMMUNITY</span></div></div></footer>
+  <script src="./js/main.js"></script><script src="./js/upgrade.js"></script>
+</body></html>
