@@ -495,11 +495,99 @@
         window.addEventListener('hashchange', handleModelHash);
     }
 
+
+    function initSiteExperience() {
+        const savedTheme = localStorage.getItem('ir-packs-theme') || 'dark';
+        document.documentElement.dataset.theme = savedTheme;
+        const themeButton = document.getElementById('themeToggle');
+        const seasonButton = document.getElementById('seasonToggle');
+        const snowLayer = document.getElementById('snowLayer');
+        const snowEnabled = localStorage.getItem('ir-packs-snow') !== 'off';
+
+        function setSnow(enabled) {
+            document.body.classList.toggle('snow-enabled', enabled);
+            if (seasonButton) {
+                seasonButton.classList.toggle('is-active', enabled);
+                seasonButton.setAttribute('aria-pressed', String(enabled));
+                seasonButton.innerHTML = enabled ? '❄ <span>Зима: вкл.</span>' : '❄ <span>Зима: выкл.</span>';
+            }
+            if (snowLayer) {
+                snowLayer.innerHTML = '';
+                if (enabled) {
+                    const fragment = document.createDocumentFragment();
+                    for (let i = 0; i < 58; i++) {
+                        const flake = document.createElement('i');
+                        flake.className = 'snowflake';
+                        flake.style.left = `${Math.random() * 100}%`;
+                        flake.style.animationDuration = `${9 + Math.random() * 15}s`;
+                        flake.style.animationDelay = `${-Math.random() * 22}s`;
+                        flake.style.opacity = `${0.2 + Math.random() * 0.65}`;
+                        flake.style.setProperty('--flake-size', `${2 + Math.random() * 4}px`);
+                        fragment.appendChild(flake);
+                    }
+                    snowLayer.appendChild(fragment);
+                }
+            }
+            localStorage.setItem('ir-packs-snow', enabled ? 'on' : 'off');
+        }
+        setSnow(snowEnabled);
+
+        seasonButton?.addEventListener('click', () => {
+            setSnow(!document.body.classList.contains('snow-enabled'));
+        });
+        themeButton?.addEventListener('click', () => {
+            const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('ir-packs-theme', next);
+            themeButton.setAttribute('aria-label', next === 'light' ? 'Включить тёмную тему' : 'Включить светлую тему');
+        });
+
+        const navLinks = [...document.querySelectorAll('.nav-link')];
+        const sections = navLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
+                    }
+                });
+            }, { rootMargin: '-28% 0px -58% 0px' });
+            sections.forEach(section => observer.observe(section));
+        }
+
+        document.querySelectorAll('.nav-link, .logo, .hero-buttons a, .hero-scroll').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.nav-links')?.classList.remove('active');
+                document.querySelector('.burger')?.classList.remove('active');
+                document.querySelector('.burger')?.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        document.getElementById('currentYear')?.replaceChildren(String(new Date().getFullYear()));
+
+        // Reveal sections only when motion is allowed.
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+            const reveal = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-revealed');
+                        reveal.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08 });
+            document.querySelectorAll('.guide-card, .about-content, .faq-item, .intro-strip').forEach(el => {
+                el.classList.add('reveal-on-scroll');
+                reveal.observe(el);
+            });
+        }
+    }
+
     function init() {
         grid = document.getElementById('trainsGrid');
 
         if (!grid) return;
 
+        initSiteExperience();
         buildToolbar();
         setupExtras();
         decorateCards();

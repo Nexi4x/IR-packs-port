@@ -570,14 +570,16 @@ function initBurger() {
     const navLinks = document.querySelector('.nav-links');
 
     burger.addEventListener('click', () => {
-        burger.classList.toggle('active');
-        navLinks.classList.toggle('active');
+        const opened = navLinks.classList.toggle('active');
+        burger.classList.toggle('active', opened);
+        burger.setAttribute('aria-expanded', String(opened));
     });
 
     document.querySelectorAll('.nav-link').forEach(link => {
         link.addEventListener('click', () => {
             burger.classList.remove('active');
             navLinks.classList.remove('active');
+            burger.setAttribute('aria-expanded', 'false');
         });
     });
 }
