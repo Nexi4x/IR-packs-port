@@ -62,6 +62,7 @@
     }
 
     async function finish() {
+        setProgress(8, 'Подготавливаем железнодорожную коллекцию');
         await withTimeout(waitForLoad(), 7000, null);
         setProgress(stages[0][0], stages[0][1]);
 
